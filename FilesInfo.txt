@@ -1,0 +1,20 @@
+C:\Dev\CTCM
+Files: 1945
+Lines: 371297
+
+C:\Dev\FieldView
+Files: 5237
+Lines: 859522
+
+C:\Dev\LB2
+Files: 847
+Lines: 145339
+
+C:\Dev\DeltaSim.Server
+Files: 293
+Lines: 67842
+
+
+C:\Dev\FieldView   Full
+Files: 6696
+Lines: 1131232

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "DeltaSim.Utils.SolutionChanger": {
+      "commandName": "Project",
+      "commandLineArgs": "1"
+    }
+  }
+}
