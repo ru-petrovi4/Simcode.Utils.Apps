@@ -29,7 +29,7 @@ namespace Simcode.Utils.SolutionChanger
             }
 
             var masks = new[] { "*.sln", "*.csproj", "*.vcxproj", "*.vcxproj.filters", "*.cs", "*.json", "*.cpp", "*.h", "*.rc", "*.rgs", "*.idl", "*.def", "*.xaml", "*.resx", "*.proto", "*.txt",
-                "*.bat", "*.htm", "*.ini", "*.config", "*.vbp", "*.vbw", "*.bas", "*.frm", "*.iss", "*.png", "*.jpg", "*.ico", "*.ps1", "*.cer", "*.db", "*.user" };
+                "*.bat", "*.htm", "*.ini", "*.config", "*.vbp", "*.vbw", "*.bas", "*.frm", "*.iss", "*.png", "*.jpg", "*.ico", "*.ps1", "*.cer", "*.db", "*.user", "*.razor", "*.cshtml", "*.tt" };
             //var masks = new[] { "*.vcxproj" };
             var fileInfos = masks.SelectMany(directoryInfo.EnumerateFiles);
             foreach (var fi in fileInfos)

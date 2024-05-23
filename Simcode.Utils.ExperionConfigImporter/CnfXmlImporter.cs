@@ -9,9 +9,8 @@ using System.Xml.Serialization;
 
 namespace DeltaSim.Utils.ExperionConfigImporter
 {
-    internal static class Importer
+    internal static class CnfXmlImporter
     {
-
         internal static void ProcessDirectory(DirectoryInfo directoryInfo)
         {     
             List<List<string?>> resultAnalog = new();

@@ -12,10 +12,10 @@ namespace Simcode.Utils.SolutionChanger
         {
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
            
-            var directoryInfo = new DirectoryInfo(@"C:\Dev\Simcode.DataAccessGrpcServer_OpcClient");
+            var directoryInfo = new DirectoryInfo(@"C:\Dev\USOGlobal\UniSim_FieldView_Source\Field View\Honeywell.WpfHmi.Runtime.Abb2");
 
-            string f = @"Simcode";
-            string r = @"Ssz";
+            string f = @"Abb";
+            string r = @"ABB_Industrial_IT_System_800xA";
 
             Renamer.ProcessDirectory(directoryInfo, f, r, null, null);
 

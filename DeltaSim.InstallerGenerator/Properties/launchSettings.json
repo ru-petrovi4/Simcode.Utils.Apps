@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "DeltaSim.InstallerGenerator": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\Projects\\Lukoil !Release Unp_Visb WinCC"
+    }
+  }
+}
