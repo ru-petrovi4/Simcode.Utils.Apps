@@ -19,9 +19,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "YamlDotNet", "..\Ssz.Utils\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ssz.Utils.Wpf", "..\Ssz.Utils\Ssz.Utils.Wpf\Ssz.Utils.Wpf.csproj", "{2D0E64AE-BF1A-4288-8655-DBC84D2B3E89}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DeltaSim.InstallerGenerator", "DeltaSim.InstallerGenerator\DeltaSim.InstallerGenerator.csproj", "{879AE04A-0218-40C8-86B4-4BBA079C1FB5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DeltaSim.InstallerGenerator", "DeltaSim.InstallerGenerator\DeltaSim.InstallerGenerator.csproj", "{879AE04A-0218-40C8-86B4-4BBA079C1FB5}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ssz.WindowsAPICodePack", "..\Ssz.Utils\ThirdParties\Ssz.WindowsAPICodePack\Ssz.WindowsAPICodePack.csproj", "{068B9892-2A85-4A2E-A48E-53AF97D3F4FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Simcode.Utils.ImagesExtractor", "Simcode.Utils.ImagesExtractor\Simcode.Utils.ImagesExtractor.csproj", "{32E169AE-4293-494C-8A88-2D526E83F604}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -129,6 +131,18 @@ Global
 		{068B9892-2A85-4A2E-A48E-53AF97D3F4FD}.Release|x64.Build.0 = Release|Any CPU
 		{068B9892-2A85-4A2E-A48E-53AF97D3F4FD}.Release|x86.ActiveCfg = Release|Any CPU
 		{068B9892-2A85-4A2E-A48E-53AF97D3F4FD}.Release|x86.Build.0 = Release|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Debug|x64.Build.0 = Debug|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Debug|x86.Build.0 = Debug|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Release|Any CPU.Build.0 = Release|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Release|x64.ActiveCfg = Release|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Release|x64.Build.0 = Release|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Release|x86.ActiveCfg = Release|Any CPU
+		{32E169AE-4293-494C-8A88-2D526E83F604}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

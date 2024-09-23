@@ -12,16 +12,16 @@ namespace Simcode.Utils.SolutionChanger
         {
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
            
-            var directoryInfo = new DirectoryInfo(@"C:\Dev\USOGlobal\UniSim_FieldView_Source\Field View\Honeywell.WpfHmi.Runtime.Abb2");
+            var directoryInfo = new DirectoryInfo(@"C:\Dev\USOGlobal\UniSim_FieldView_Source\Field View\Honeywell.WpfHmi.Runtime.ABB_800xA");
 
-            string f = @"Abb";
-            string r = @"ABB_Industrial_IT_System_800xA";
+            string f = @"RuntimeControls";
+            string r = @"Controls";
 
             Renamer.ProcessDirectory(directoryInfo, f, r, null, null);
 
 
             //Renamer.ProcessDirectory(directoryInfo, f, r, new Regex(f), null);
-            //Renamer.ProcessDirectory(directoryInfo, f, r, null, RemoveComments);
+            //Renamer.ProcessDirectory(directoryInfo, @"", @"", null, RemoveComments);
 
             //var directoryInfo = new DirectoryInfo(@"C:\Dev\PazCheck Old\pazwebapp\app");
             //var res = CountLines(directoryInfo);
@@ -56,7 +56,9 @@ namespace Simcode.Utils.SolutionChanger
 
         private static string? RemoveComments(string v)
         {
-            if (v.Contains("///") && !v.Contains("////") && !v.Contains(":///")) return "";
+            // if (v.Contains("///") && !v.Contains("////") && !v.Contains(":///")) return "";
+            if (v.StartsWith(@"//")) 
+                return @"";
 
             return null;
         }

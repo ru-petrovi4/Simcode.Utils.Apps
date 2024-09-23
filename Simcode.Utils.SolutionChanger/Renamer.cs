@@ -99,21 +99,30 @@ namespace Simcode.Utils.SolutionChanger
                 string[] lines;
                 using (var reader = new StreamReader(fi.FullName, fileEncoding)) //new StreamReader(fi.FullName, Encoding.GetEncoding("windows-1251"), true))
                 {
-                    lines = reader.ReadToEnd().Split(new string[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                    lines = reader.ReadToEnd().Split(new string[] { "\r\n", "\n" }, StringSplitOptions.None);
                 }
                 //string[] lines = File.ReadAllLines(fi.FullName);
+                List<string> newLines = new (lines.Length);
                 bool changed = false;
                 foreach (var i in Enumerable.Range(0, lines.Length))
                 {
                     var newV = customLineFunc(lines[i]);
-                    if (newV != null)
+                    if (newV == @"")
                     {
-                        lines[i] = newV;
                         changed = true;
+                    }
+                    else if (newV != null)
+                    {
+                        newLines.Add(newV);
+                        changed = true;
+                    }
+                    else
+                    {
+                        newLines.Add(lines[i]);
                     }
                 }
                 if (changed)
-                    File.WriteAllLines(fi.FullName, lines, fileEncoding); //File.WriteAllLines(fi.FullName, lines, new UTF8Encoding(true));
+                    File.WriteAllLines(fi.FullName, newLines, fileEncoding); //File.WriteAllLines(fi.FullName, lines, new UTF8Encoding(true));
             }            
         }
 
