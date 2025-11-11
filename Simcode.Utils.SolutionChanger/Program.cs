@@ -12,10 +12,10 @@ namespace Simcode.Utils.SolutionChanger
         {
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
            
-            var directoryInfo = new DirectoryInfo(@"C:\Dev\USOGlobal\UniSim_FieldView_Source\Field View\Honeywell.WpfHmi.Runtime.ABB_800xA");
+            var directoryInfo = new DirectoryInfo(@"D:\Dev\АСО_New\gazprom-training"); // No slash at the end
 
-            string f = @"RuntimeControls";
-            string r = @"Controls";
+            string f = @"net8.0";
+            string r = @"net9.0";
 
             Renamer.ProcessDirectory(directoryInfo, f, r, null, null);
 

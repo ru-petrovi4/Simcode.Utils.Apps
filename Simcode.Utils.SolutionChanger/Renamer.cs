@@ -28,16 +28,17 @@ namespace Simcode.Utils.SolutionChanger
                 }
             }
 
-            var masks = new[] { "*.sln", "*.csproj", "*.vcxproj", "*.vcxproj.filters", "*.cs", "*.json", "*.cpp", "*.h", "*.rc", "*.rgs", "*.idl", "*.def", "*.xaml", "*.resx", "*.proto", "*.txt",
-                "*.bat", "*.htm", "*.ini", "*.config", "*.vbp", "*.vbw", "*.bas", "*.frm", "*.iss", "*.png", "*.jpg", "*.ico", "*.ps1", "*.cer", "*.db", "*.user", "*.razor", "*.cshtml", "*.tt" };
-            //var masks = new[] { "*.vcxproj" };
-            var fileInfos = masks.SelectMany(directoryInfo.EnumerateFiles);
+            //var masks = new[] { "*.sln", "*.csproj", "*.vcxproj", "*.vcxproj.filters", "*.cs", "*.json", "*.cpp", "*.h", "*.rc", "*.rgs", "*.idl", "*.def", "*.xaml", "*.resx", "*.proto", "*.txt",
+            //    "*.bat", "*.htm", "*.ini", "*.config", "*.vbp", "*.vbw", "*.bas", "*.frm", "*.iss", "*.png", "*.jpg", "*.ico", "*.ps1", "*.cer", "*.db", "*.user", "*.razor", "*.cshtml", "*.tt", "*.pubxml" };
+            var masks = new[] { "*.csproj", "*.vcxproj", "*.iss", "*.ps1", "*.bat", "*.pubxml" }; // NET Migration
+            //var masks = new[] { "*.pubxml" }; // NET Migration
+            var fileInfos = masks.SelectMany(directoryInfo.EnumerateFiles).ToArray(); // ToArray() - for correct handling moved files.
             foreach (var fi in fileInfos)
             {
                 ProcessFile(fi, f, r, regex, customLineFunc);
             }
 
-            foreach (var di in directoryInfo.EnumerateDirectories().Where(di => !di.Name.StartsWith('.')))
+            foreach (var di in directoryInfo.EnumerateDirectories().Where(di => !di.Name.StartsWith('.') && !String.Equals(di.Name, "obj", StringComparison.InvariantCultureIgnoreCase)))
             {
                 ProcessDirectory(di, f, r, regex, customLineFunc);
             }
@@ -49,7 +50,8 @@ namespace Simcode.Utils.SolutionChanger
             {
                 var newName = Replace(fi.Name, f, r, regex);
                 var newFullName = Path.Combine(fi.Directory?.FullName ?? "", newName);
-                if (!StringHelper.CompareIgnoreCase(newFullName, fi.FullName)) fi.MoveTo(newFullName);
+                if (!StringHelper.CompareIgnoreCase(newFullName, fi.FullName)) 
+                    fi.MoveTo(newFullName);
 
                 Encoding? fileEncoding = GetEncoding(fi.FullName);
                 if (fileEncoding is null)
@@ -65,7 +67,13 @@ namespace Simcode.Utils.SolutionChanger
                     //var text = File.ReadAllText(fi.FullName, );
                     text = text.Replace(f, r);
                     //File.WriteAllText(fi.FullName, text);
-                    File.WriteAllText(fi.FullName, text, fileEncoding);
+                    try
+                    {
+                        File.WriteAllText(fi.FullName, text, fileEncoding);
+                    }
+                    catch
+                    {                        
+                    }                    
                 }
                 else
                 {

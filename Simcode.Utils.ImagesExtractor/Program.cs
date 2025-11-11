@@ -12,6 +12,29 @@ namespace Simcode.Utils.ImagesExtractor
 {
     internal class Program
     {
+        const string OutDir = @"D:\Dev\EPKS\Images";
+
+        static void Main(string[] args)
+        {
+            string directoryPath = @"D:\Dev\EPKS\Experion PKS_430\Client"; // Укажите путь к папке с DLL/EXE
+            var files = Directory.GetFiles(directoryPath, "*", SearchOption.AllDirectories);
+
+            foreach (var file in files.Where(fn => Path.GetExtension(fn).ToLowerInvariant() == ".dll" || Path.GetExtension(fn).ToLowerInvariant() == ".exe"))
+            {
+                try
+                {
+                    ExtractResources(file);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Ошибка при извлечении ресурсов из {file}: {ex.Message}");
+                }
+            }
+
+            Console.WriteLine("Done.");
+            Console.ReadKey();
+        }
+
         //// Импортируем необходимые функции Windows API для работы с ресурсами
         //[DllImport("kernel32.dll", SetLastError = true)]
         //static extern IntPtr LoadLibraryEx(string lpFileName, IntPtr hFile, uint dwFlags);
@@ -53,30 +76,7 @@ namespace Simcode.Utils.ImagesExtractor
         const uint LOAD_LIBRARY_AS_DATAFILE = 0x00000002;
         const uint RT_BITMAP = 2;
         const uint RT_ICON = 3;
-        const uint RT_GROUP_ICON = 14;
-
-        const string OutDir = @"D:\Dev\EPKS\Images";
-
-        static void Main(string[] args)
-        {
-            string directoryPath = @"D:\Dev\EPKS\Station"; // Укажите путь к папке с DLL/EXE
-            var files = Directory.GetFiles(directoryPath);
-
-            foreach (var file in files.Where(fn => Path.GetExtension(fn).ToLowerInvariant() == ".dll" || Path.GetExtension(fn).ToLowerInvariant() == ".exe"))
-            {
-                try
-                {
-                    ExtractResources(file);
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Ошибка при извлечении ресурсов из {file}: {ex.Message}");
-                }
-            }
-
-            Console.WriteLine("Done.");
-            Console.ReadKey();
-        }
+        const uint RT_GROUP_ICON = 14;        
 
         static void ExtractResources(string filePath)
         {            
@@ -86,11 +86,9 @@ namespace Simcode.Utils.ImagesExtractor
                 var assembly = Assembly.LoadFrom(filePath);
                 foreach (var resourceName in assembly.GetManifestResourceNames())
                 {
-                    Console.WriteLine($"Ресурс: {resourceName}");
+                    Console.WriteLine($"Ресурс: {resourceName}");                    
                     
-                    // Определим тип файла по расширению ресурса (например, .png или .jpg)
-                    var fileExtension = Path.GetExtension(resourceName).ToLowerInvariant();
-                    if (fileExtension == ".resources")
+                    if (resourceName.EndsWith(".resources", StringComparison.InvariantCultureIgnoreCase))
                     {
                         // Создаем менеджер ресурсов для доступа к ресурсам сборки
                         ResourceManager resourceManager = new ResourceManager(Path.GetFileNameWithoutExtension(resourceName), assembly);
@@ -111,6 +109,17 @@ namespace Simcode.Utils.ImagesExtractor
 
                                 Console.WriteLine($".NET Изображение сохранено: {outputPath}");
                             }
+                            else if (entry.Value is System.IO.UnmanagedMemoryStream unmanagedMemoryStream)
+                            {
+                                var outputPath = Path.Combine(OutDir, Path.GetFileName(entry.Key.ToString()));
+
+                                using (var fileStream = File.Create(outputPath))
+                                {
+                                    unmanagedMemoryStream.CopyTo(fileStream);
+                                    
+                                    Console.WriteLine($".NET Файл сохранен: {outputPath}");
+                                }
+                            }
                         }
                     }
                     else
@@ -122,7 +131,8 @@ namespace Simcode.Utils.ImagesExtractor
                                 var outputPath = Path.Combine(OutDir, Path.GetFileName(resourceName));
                                 using (var fileStream = File.Create(outputPath))
                                 {
-                                    resourceStream.CopyTo(fileStream);
+                                    resourceStream.CopyTo(fileStream);                                    
+                                    
                                     Console.WriteLine($".NET Файл сохранен: {outputPath}");
                                 }
                             }
@@ -170,7 +180,7 @@ namespace Simcode.Utils.ImagesExtractor
         static void ExtractBmp(IntPtr hModule)
         {
             // Перебор всех возможных ресурсов
-            for (int resourceId = 1; resourceId < 50000; resourceId++)
+            for (int resourceId = 1; resourceId < 65536; resourceId++)
             {
                 IntPtr hResInfo = FindResource(hModule, resourceId, RT_BITMAP);
                 if (hResInfo != IntPtr.Zero)
@@ -214,7 +224,7 @@ namespace Simcode.Utils.ImagesExtractor
         static void ExtractIconsGroups(IntPtr hModule)
         {
             // Перебираем ресурсы типа RT_GROUP_ICON
-            for (int resourceId = 1; resourceId < 50000; resourceId++)
+            for (int resourceId = 1; resourceId < 65536; resourceId++)
             {
                 IntPtr hResInfo = FindResource(hModule, resourceId, RT_GROUP_ICON);
                 if (hResInfo != IntPtr.Zero)
@@ -275,7 +285,7 @@ namespace Simcode.Utils.ImagesExtractor
 
         static void ExtractCustomImageResource(IntPtr hModule, string imageType)
         {
-            for (int resourceId = 1; resourceId < 50000; resourceId++)
+            for (int resourceId = 1; resourceId < 65536; resourceId++)
             {
                 IntPtr hResInfo = FindResource(hModule, resourceId, 10); // Custom Resource
                 if (hResInfo != IntPtr.Zero)
@@ -406,4 +416,10 @@ namespace Simcode.Utils.ImagesExtractor
 //{
 //    // Запись заголовка ICO
 //    stream.Write(new byte[] { 0, 0, 1, 0, (byte)count, 0 }, 0, 6);
+//}
+
+//int b;
+//while ((b = resourceStream.ReadByte()) != -1)
+//{
+//    fileStream.WriteByte((byte)b);
 //}
